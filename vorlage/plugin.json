@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ZUMBYTE-AppSolution/unleashOS-plugins/main/schema/plugin.schema.json",
+  "id": "org.example.meinplugin",
+  "name": "Mein Plugin",
+  "version": "0.1.0",
+  "description": { "de": "Kurze Beschreibung", "en": "Short description" },
+  "repository": "https://github.com/example/meinplugin",
+  "unleashos": ">=0.7.0",
+  "ui": "index.html",
+  "permissions": ["ui"]
+}
