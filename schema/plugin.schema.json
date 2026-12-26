@@ -51,7 +51,8 @@
       "pattern": "^https://github\\.com/[\\w.-]+/[\\w.-]+$"
     },
     "unleashos": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^>=\\d+\\.\\d+\\.\\d+$"
     },
     "arch": {
       "type": "array",
@@ -65,7 +66,7 @@
     },
     "ui": {
       "type": "string",
-      "pattern": "^[\\w./-]+\\.html$"
+      "pattern": "^[\\w-]+(/[\\w-]+)*\\.html$"
     },
     "service": {
       "type": "string",
@@ -78,11 +79,83 @@
         "type": "string",
         "pattern": "^(ui|network\\.(out|listen)|system\\.read|docker\\.(read|control)|notify|storage:[\\w.-]+(:ro)?)$"
       }
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 65535
+    },
+    "settings": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "type",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "type": {
+            "enum": [
+              "text",
+              "number",
+              "bool",
+              "select",
+              "secret"
+            ]
+          },
+          "label": {
+            "type": "object",
+            "required": [
+              "de"
+            ],
+            "properties": {
+              "de": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 100
+              }
+            },
+            "additionalProperties": false
+          },
+          "default": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
     }
   },
   "dependentRequired": {
     "service": [
       "arch"
     ]
-  }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "ui"
+      ]
+    },
+    {
+      "required": [
+        "service"
+      ]
+    }
+  ]
 }

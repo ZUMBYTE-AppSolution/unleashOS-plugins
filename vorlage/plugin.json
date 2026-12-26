@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "description": { "de": "Kurze Beschreibung", "en": "Short description" },
   "repository": "https://github.com/example/meinplugin",
-  "unleashos": ">=0.7.0",
+  "unleashos": ">=0.1.0",
   "ui": "index.html",
   "permissions": ["ui"]
 }

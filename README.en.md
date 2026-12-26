@@ -4,7 +4,7 @@
 <p align="center"><a href="README.md">Deutsch</a> · <b>English</b> · <a href="https://github.com/ZUMBYTE-AppSolution/unleashOS">unleashOS</a></p>
 
 > [!IMPORTANT]
-> **Plugins cannot be installed yet.** The plugin system is planned for version 0.7, so the catalogue is still empty. The format described here is a draft and may change until then.
+> **There is no installable unleashOS yet.** The plugin system runs in the development environment and the catalogue is still empty. The format may change until version 1.0.
 
 ## Contents
 
@@ -15,13 +15,13 @@
 | [`schema/`](schema) | JSON schemas for checking the manifest and catalogue |
 | [`vorlage/`](vorlage) | Manifest as a starting point for your own plugin |
 
-## How plugins are meant to work
+## How plugins work
 
 - A plugin is a signed archive with the extension `.ulp`. It contains a manifest and, if needed, a user interface and a service.
-- Plugins run separately from the system. They only get permissions that are listed in the manifest and confirmed during installation.
-- Updates come from the releases of the plugin's own repository.
+- Plugins run in their own sandbox. They only get permissions that are listed in the manifest and confirmed during installation.
+- Updates come from the releases of the plugin's own repository and must be signed with the same key.
 - Every plugin stays in its developer's repository. This one only links to it.
 
 ## Suggest a plugin
 
-Open an [issue](https://github.com/ZUMBYTE-AppSolution/unleashOS-plugins/issues) with the repository address and a short description. Plugins will be added once the plugin system is ready.
+Open an [issue](https://github.com/ZUMBYTE-AppSolution/unleashOS-plugins/issues) with the repository address, the public key and a short description.
